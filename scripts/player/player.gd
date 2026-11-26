@@ -7,6 +7,9 @@ extends CharacterBody3D
 
 # Gravity
 var gravity: float = 9.8
+@export var mouse_sensitivity: float = 0.002
+@onready var head: Node3D = $Head
+
 
 func _physics_process(delta: float) -> void:
     # Apply gravity
@@ -41,3 +44,20 @@ func _physics_process(delta: float) -> void:
         velocity.y = jump_strength
 
     move_and_slide()
+
+func _ready() -> void:
+    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseMotion:
+        rotate_y(-event.relative.x * mouse_sensitivity)
+        head.rotate_x(-event.relative.y * mouse_sensitivity)
+        head.rotation.x = clampf(head.rotation.x, -1.5, 1.5)
+
+    if event.is_action_pressed("ui_cancel"):
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+    if event is InputEventMouseButton and event.pressed:
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
