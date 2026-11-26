@@ -1,0 +1,20 @@
+
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="DirtMaterial"]
+albedo_color = Color(0.42, 0.27, 0.15, 1)
+
+[node name="DirtBlock" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh")
+surface_material_override/0 = SubResource("DirtMaterial")
